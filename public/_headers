@@ -1,0 +1,12 @@
+# Response headers on Cloudflare (Workers static assets; Vite copies this file into dist/, and the assets upload reads it
+# rather than serving it). The same as Vercel answered on 2026-11-16: vercel.json's two cache rules plus Vercel's
+# defaults (ACAO * on files, HSTS two years). Keep in step with vercel.json while Vercel is the rollback.
+/*
+  Access-Control-Allow-Origin: *
+  Strict-Transport-Security: max-age=63072000
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: public, max-age=86400

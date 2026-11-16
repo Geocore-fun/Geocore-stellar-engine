@@ -28,3 +28,6 @@ scripts/hyg_v42.csv.gz
 *.njsproj
 *.sln
 *.sw?
+
+# Wrangler local state
+.wrangler

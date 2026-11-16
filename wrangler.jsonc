@@ -1,0 +1,32 @@
+// skybox.geocore.fun on Cloudflare Workers static assets (D2.0-4067). No Worker code: the Vite build (dist/) served as
+// files, with the SPA fallback vercel.json's catch-all rewrite gave. Headers: public/_headers (copied into dist/ by Vite).
+//
+//   npm run build && npx wrangler@4.162.0 dev   local check (http://localhost:8787)
+//   npx wrangler@4.162.0 deploy --env staging   geocore-skybox-staging on workers.dev, for a check before the switch
+//   npx wrangler@4.162.0 deploy                 production: the route below. Inert while the DNS record is DNS only;
+//                                               it serves once the record is proxied (the cutover steps)
+//
+// Build from a clean export of a commit (README § Hosting): a Windows checkout's CRLF files change the bundle's bytes.
+// While vercel.json stays (the rollback window), Vercel still builds main; the two configs must keep the same headers.
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "geocore-skybox",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "dist",
+    // Vercel served /index.html itself (no cleanUrls), so no redirect to /.
+    "html_handling": "none",
+    // vercel.json's rewrite of every path to /index.html, after the files: an unknown path answers the app with 200.
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "skybox.geocore.fun/*", "zone_name": "geocore.fun" }],
+  "env": {
+    "staging": {
+      "name": "geocore-skybox-staging",
+      "workers_dev": true,
+      "routes": []
+    }
+  }
+}

@@ -191,3 +191,29 @@ src/
 3. Register the layer in `SkyboxPipeline` constructor
 4. Add parameters to `appStore.ts`
 5. Create a UI panel in `src/ui/panels/`
+
+## Hosting
+
+`skybox.geocore.fun` moves from Vercel to **Cloudflare Workers static assets** (Worker `geocore-skybox`, D2.0-4067): the
+Vite build in `dist/`, no Worker code.
+
+| File | Role |
+| --- | --- |
+| `wrangler.jsonc` | the Worker, its route `skybox.geocore.fun/*`, the SPA fallback (any unknown path answers `index.html` with 200, as vercel.json's catch-all rewrite did), and a `staging` environment on workers.dev |
+| `public/_headers` | the headers Vercel sent: `/assets/*` immutable for a year, `/data/*` a day, ACAO `*` and HSTS on everything. Vite copies it into `dist/`; the upload reads it and never serves it |
+| `vercel.json` | Vercel, kept while it is the rollback; change its headers and `public/_headers` together |
+
+Build and deploy from a clean export of a commit, never the working tree: a Windows checkout has CRLF line endings,
+which change the bundle (an export of `d602fae` built the same `index-DaTAnmP-.js` Vercel serves):
+
+```bash
+git -c core.autocrlf=false archive --format=tar HEAD | tar -x -C <empty folder>
+cd <empty folder>
+pnpm install --frozen-lockfile     # or junction this checkout's node_modules in
+pnpm build                         # or npm run build
+npx wrangler@4.162.0 deploy --env staging   # geocore-skybox-staging on workers.dev
+npx wrangler@4.162.0 deploy                 # production route
+```
+
+The route only serves once the `skybox` DNS record is proxied in Cloudflare; until then (and after a rollback to DNS
+only) Vercel answers.
