@@ -1,19 +1,24 @@
 /**
  * Glassmorphism toolbar — frosted glass header bar with seed, preview size,
- * FOV, and the Compare, Use in Geocore and About buttons.
+ * FOV, and the Compare, Open in Geocore and About buttons.
  */
 
 import { useAppStore } from '@/state';
-import { CompareIcon, GlobeIcon, InfoIcon } from '@/ui/icons';
+import { CompareIcon, InfoIcon } from '@/ui/icons';
 import { useId, useMemo } from 'react';
+import { OpenInGeocore } from './OpenInGeocore';
 import { Select, type SelectOption } from './Select';
 
 const PREVIEW_SIZES = [256, 512, 1024, 2048, 4096] as const;
 
 interface ToolbarProps {
   onAboutClick: () => void;
-  /** Open the "Use in Geocore" guide. */
+  /** Open the PNG export guide (Open in Geocore's Export a PNG). */
   onGeocoreClick: () => void;
+  /** A picture of the sky now, for Open in Geocore's thumbnail. */
+  onCapture: () => string | null;
+  /** The engine was opened from Geocore: Open in Geocore is lit. */
+  fromGeocore?: boolean;
   /** Largest cubemap face the GPU supports; larger preview sizes are disabled. */
   maxPreviewSize?: number | null;
   /** Toggle A/B comparison mode */
@@ -25,6 +30,8 @@ interface ToolbarProps {
 export function Toolbar({
   onAboutClick,
   onGeocoreClick,
+  onCapture,
+  fromGeocore = false,
   maxPreviewSize,
   onCompareToggle,
   isComparing,
@@ -158,16 +165,8 @@ export function Toolbar({
         </button>
       )}
 
-      {/* Use in Geocore */}
-      <button
-        type="button"
-        onClick={onGeocoreClick}
-        className="focus-ring flex h-7 items-center gap-1.5 rounded-md bg-accent/15 px-2.5 text-[12px] font-medium text-accent ring-1 ring-accent/30 transition-all hover:bg-accent/25 active:scale-95"
-        title="How to use this sky in Geocore"
-      >
-        <GlobeIcon size={14} />
-        <span>Use in Geocore</span>
-      </button>
+      {/* Open in Geocore: the sky code, in a link (D2.0-6416) */}
+      <OpenInGeocore onCapture={onCapture} onExportPng={onGeocoreClick} fromGeocore={fromGeocore} />
 
       {/* Divider */}
       <div className="h-4 w-px bg-white/8" />

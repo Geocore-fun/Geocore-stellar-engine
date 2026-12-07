@@ -1,6 +1,8 @@
 /**
- * "Use in Geocore" — how a Geocore Pro player puts a sky made here into the
- * game, with a one-click export at the right format and size.
+ * "Use your sky in Geocore" — how a Geocore Pro player puts a sky made here into
+ * the game: on geocore.fun with Open in Geocore (a sky code, no file; D2.0-6416),
+ * and as a file for Geocore for Windows or another program, with a one-click
+ * export at the right format and size (Open in Geocore's Export a PNG).
  *
  * Every limit shown comes from GEOCORE_SKYBOX, the single source for what the
  * game accepts.
@@ -29,14 +31,22 @@ export function GeocoreGuide({ isOpen, onClose, onExportForGeocore }: GeocoreGui
       isOpen={isOpen}
       onClose={onClose}
       title="Use your sky in Geocore"
-      subtitle="Geocore for Windows · Pro"
+      subtitle="Geocore Pro"
       widthClass="max-w-lg"
     >
       <div className="px-5 py-4 text-[13px] leading-relaxed text-text-secondary">
         <p>
-          Pro players on Geocore for Windows can replace the sky behind the globe with one made
-          here. The <strong className="font-medium text-text-primary">Orbit</strong> presets (Orbit
-          Clean, Quiet Orbit, Orbital Sunrise…) are tuned for it.
+          Pro players can replace the sky behind Geocore&rsquo;s globe with one made here. The{' '}
+          <strong className="font-medium text-text-primary">Orbit</strong> presets (Orbit Clean,
+          Quiet Orbit, Orbital Sunrise…) are tuned for it.
+        </p>
+        <p className="mt-3">
+          <Em>On geocore.fun:</Em> press <Em>Open in Geocore</Em> at the top right. Geocore opens
+          with your sky behind the globe and rebuilds it on your device from its sky code; no file
+          is made. On another device, paste the sky code in Geocore ▸ Preferences ▸ Effects ▸ Sky.
+        </p>
+        <p className="mt-3">
+          <Em>As a file</Em>, for Geocore for Windows or another program:
         </p>
 
         <ol className="mt-4 flex flex-col gap-3">

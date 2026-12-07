@@ -2,20 +2,10 @@
  * Shared type definitions for the Geocore Stellar Engine application.
  */
 
-/** RGBA color as normalized [0..1] floats */
-export type Color4 = [number, number, number, number];
+import type { CubeFace } from '@sky/types';
 
-/** RGB color as normalized [0..1] floats */
-export type Color3 = [number, number, number];
-
-/** Hex color string like '#ff0000' */
-export type HexColor = `#${string}`;
-
-/** Cubemap face identifiers */
-export type CubeFace = 'px' | 'nx' | 'py' | 'ny' | 'pz' | 'nz';
-
-/** All six cubemap faces in render order */
-export const CUBE_FACES: readonly CubeFace[] = ['px', 'nx', 'py', 'ny', 'pz', 'nz'] as const;
+// The generator's own types (colours, faces) live in the shared package; the app's UI types are below.
+export { CUBE_FACES, type Color3, type Color4, type CubeFace, type HexColor } from '@sky/types';
 
 /** Cubemap face labels for UI display */
 export const CUBE_FACE_LABELS: Record<CubeFace, string> = {

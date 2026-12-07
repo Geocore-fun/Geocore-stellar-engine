@@ -27,8 +27,9 @@
     /* Path aliases */
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@sky/*": ["packages/stellar-sky/src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "packages/stellar-sky/src"]
 }

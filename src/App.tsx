@@ -49,7 +49,12 @@ import {
   StarFieldPanel,
   SunPanel,
 } from '@/ui/panels';
-import { useCallback, useRef, useState } from 'react';
+import { FROM_GEOCORE_PARAM, FROM_GEOCORE_VALUE, openSkyFromLink } from '@/geocore/skyLink';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+/** Opened from Geocore's sky import guide (`?for=geocore`): read once, at load. */
+const FROM_GEOCORE =
+  new URLSearchParams(window.location.search).get(FROM_GEOCORE_PARAM) === FROM_GEOCORE_VALUE;
 
 function App() {
   useKeyboardShortcuts();
@@ -101,6 +106,27 @@ function App() {
 
   const handleCompareToggle = useCallback(() => {
     comparisonRef.current?.toggle();
+  }, []);
+
+  // A sky sent from Geocore (Edit in the Stellar Engine: `#GS1.…`) opens here once; the code leaves the address bar so a
+  // reload keeps the player's edits. Opened from Geocore's guide (`?for=geocore`), the player is told where to finish.
+  useEffect(() => {
+    const { addToast } = useToastStore.getState();
+    void openSkyFromLink(window.location.hash).then((opened) => {
+      if (!opened) {
+        if (FROM_GEOCORE)
+          addToast('info', 'Design your sky, then press Open in Geocore at the top right.', 9000);
+        return;
+      }
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (opened.ok)
+        addToast(
+          'success',
+          'Opened your sky from Geocore. Press Open in Geocore to send it back.',
+          7000,
+        );
+      else addToast('warning', opened.words, 9000);
+    });
   }, []);
 
   /**
@@ -214,6 +240,8 @@ function App() {
           <Toolbar
             onAboutClick={() => setShowAbout(true)}
             onGeocoreClick={openGuide}
+            onCapture={handleCapture}
+            fromGeocore={FROM_GEOCORE}
             maxPreviewSize={maxCubeMapSize}
             onCompareToggle={handleCompareToggle}
             isComparing={isComparing}

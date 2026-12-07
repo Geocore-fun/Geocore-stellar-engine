@@ -11,12 +11,12 @@
  */
 
 import type { CubemapFaceData } from '@/export/exporter';
-import type { RenderLayer, RenderParams } from '@/layers/RenderLayer';
-import type { BloomParams } from '@/renderer/BloomPass';
-import { CubemapFBO } from '@/renderer/CubemapFBO';
-import type { Renderer } from '@/renderer/Renderer';
+import type { RenderLayer, RenderParams } from '@sky/layers/RenderLayer';
+import type { BloomParams } from '@sky/renderer/BloomPass';
+import { CubemapFBO } from '@sky/renderer/CubemapFBO';
+import type { Renderer } from '@sky/renderer/Renderer';
 import { CUBE_FACES } from '@/types';
-import { getCubeFaceViewMatrix } from '@/utils/cubemap';
+import { getCubeFaceViewMatrix } from '@sky/utils/cubemap';
 import { mat4 } from 'gl-matrix';
 
 /** Near / far planes matching getCubemapProjectionMatrix() */

@@ -1,9 +1,9 @@
-export { hexToRgb, hexToRgba, linearToSrgb, rgbToHex, srgbToLinear } from './color';
+export { hexToRgb, hexToRgba, linearToSrgb, rgbToHex, srgbToLinear } from '@sky/utils/color';
 export {
   getAllCubeFaceViewMatrices,
   getCubeFaceViewMatrix,
   getCubemapProjectionMatrix,
-} from './cubemap';
+} from '@sky/utils/cubemap';
 export {
   checkGLError,
   detectGPUCapabilities,
@@ -12,4 +12,4 @@ export {
 } from './glErrors';
 export type { GPUCapabilities, GPUWarning } from './glErrors';
 export { PerfMonitor, perfMonitor } from './perfMonitor';
-export { SeededRNG } from './rng';
+export { SeededRNG } from '@sky/utils/rng';

@@ -11,12 +11,14 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
+      // The shared sky generator (packages/stellar-sky), which the Geocore site vendors to rebuild sky codes.
+      '@sky': path.resolve(__dirname, 'packages/stellar-sky/src'),
     },
   },
   assetsInclude: ['**/*.glsl'],
   test: {
     globals: true,
     environment: 'node',
-    include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+    include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'packages/*/src/**/*.test.ts'],
   },
 });

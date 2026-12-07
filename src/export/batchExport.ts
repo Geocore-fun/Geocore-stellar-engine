@@ -11,8 +11,8 @@
  */
 
 import { resolvePresetData, type PresetData } from '@/presets';
-import { applySceneParams } from '@/renderer/applySceneParams';
-import type { SkyboxPipeline } from '@/renderer/SkyboxPipeline';
+import { applySceneParams } from '@sky/renderer/applySceneParams';
+import type { SkyboxPipeline } from '@sky/renderer/SkyboxPipeline';
 import { selectSceneParams, useAppStore } from '@/state';
 import { CUBE_FACES } from '@/types';
 import { zipSync } from 'fflate';

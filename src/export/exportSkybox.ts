@@ -7,8 +7,8 @@
  * the event loop between tiles) and restore the preview afterwards.
  */
 
-import { applySceneParams } from '@/renderer/applySceneParams';
-import type { SkyboxPipeline } from '@/renderer/SkyboxPipeline';
+import { applySceneParams } from '@sky/renderer/applySceneParams';
+import type { SkyboxPipeline } from '@sky/renderer/SkyboxPipeline';
 import type { SceneParams } from '@/state/appStore';
 import type { ExportFormat } from '@/types';
 import { exportAsCrossLayout, exportAsIndividualPngs, type CubemapFaceData } from './exporter';

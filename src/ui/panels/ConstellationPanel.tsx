@@ -3,7 +3,7 @@
  * Includes per-constellation toggle with search filtering.
  */
 
-import { CONSTELLATIONS } from '@/data/constellationData';
+import { CONSTELLATIONS } from '@sky/data/constellationData';
 import { useAppStore } from '@/state';
 import {
   Checkbox,

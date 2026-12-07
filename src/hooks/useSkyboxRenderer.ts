@@ -15,9 +15,9 @@
  * Every frame reads the store directly, so no frame can draw stale closure state.
  */
 
-import { applySceneParams } from '@/renderer/applySceneParams';
+import { applySceneParams } from '@sky/renderer/applySceneParams';
 import { RenderScheduler, type FrameWork } from '@/renderer/RenderScheduler';
-import { SkyboxPipeline } from '@/renderer/SkyboxPipeline';
+import { SkyboxPipeline } from '@sky/renderer/SkyboxPipeline';
 import { sceneParamsChanged, selectSceneParams, useAppStore, useToastStore } from '@/state';
 import { detectGPUCapabilities, setupContextLostHandling } from '@/utils/glErrors';
 import { computeHistogram, type HistogramData } from '@/utils/histogram';

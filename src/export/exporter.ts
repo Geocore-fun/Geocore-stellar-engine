@@ -8,17 +8,13 @@
  * - EXR format (future)
  */
 
+import type { CubemapFaceData } from '@sky/types';
 import type { CubeFace } from '@/types';
 import { CUBE_FACES } from '@/types';
 import { zipSync } from 'fflate';
 
-/** Face data collected from the renderer */
-export interface CubemapFaceData {
-  face: CubeFace;
-  pixels: Uint8Array;
-  width: number;
-  height: number;
-}
+/** Face data collected from the renderer (the shared package's type). */
+export type { CubemapFaceData } from '@sky/types';
 
 /**
  * Copy WebGL readback pixels into a browser ImageData buffer.
@@ -28,10 +24,7 @@ export interface CubemapFaceData {
  * Flipping each face independently inverts world-up on side faces and creates seams
  * where the +Y/-Y faces meet the horizontal strip.
  */
-function copyCubemapPixelsToImageData(
-  pixels: Uint8Array,
-  imageData: ImageData,
-): void {
+function copyCubemapPixelsToImageData(pixels: Uint8Array, imageData: ImageData): void {
   imageData.data.set(pixels);
 }
 

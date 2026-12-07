@@ -1,0 +1,11 @@
+{
+  "name": "stellar-sky",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Geocore Stellar Engine's sky generator and sky codes, shared by the engine app and the Geocore site.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

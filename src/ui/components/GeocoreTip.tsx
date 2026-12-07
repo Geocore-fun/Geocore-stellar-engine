@@ -53,7 +53,7 @@ export function GeocoreTip({ onOpenGuide, hidden = false }: GeocoreTipProps) {
       <div className="min-w-0 text-[12px] leading-snug">
         <p className="font-medium text-text-primary">Making a sky for Geocore?</p>
         <p className="mt-0.5 text-text-secondary">
-          Pro players on Windows can import it as the game&rsquo;s backdrop.
+          Press Open in Geocore at the top right to see it behind your globe.
         </p>
         <button
           type="button"
