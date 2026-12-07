@@ -99,6 +99,32 @@ For each of the 6 cubemap faces, the engine:
 
 ---
 
+## The shared package and sky codes (`packages/stellar-sky/`)
+
+Since Geocore D2.0-6416 (2026-12-07) the generator is a package of its own, `packages/stellar-sky/src/`, which this app
+imports through the `@sky` alias (`tsconfig.app.json`, `vite.config.ts`) and the Geocore site vendors byte for byte
+(`scripts/sync-stellar-sky.mjs` in the website repo, which fails its lint on any edit to the copy). The package holds
+the renderer, the layers, the shaders, the star data loader and constellation tables, the colour and cube helpers, and:
+
+| Module | Responsibility |
+| --- | --- |
+| `scene.ts` | Every layer's parameter types, their defaults, `DEFAULT_SCENE` and `SCENE_PARAM_KEYS` (the app's store extends them) |
+| `math.ts` | The few gl-matrix calls the layers use, ported line for line, so the package has no dependency |
+| `schema.ts` | Each parameter's short key in a sky code and its range (the panels' slider ranges): the one table codes obey |
+| `skyCode.ts` | `GS1.<base64url of deflated JSON>`: what differs from `DEFAULT_SCENE`, under short keys; reading caps the text (2,000) and the inflated JSON (8 kB), clamps every number, drops unknown keys, refuses newer versions |
+| `buildSky.ts` | One off-screen build of a scene's six faces (only the layers it uses), read back for the site's globe |
+| `renderer/applySceneParams.ts` | `sceneLayers(scene)`: each layer's enable rule, shared by the app and `buildSky` |
+
+**Versioning.** `DEFAULT_SCENE` is sky code version 1's meaning of every omitted value, pinned by
+`packages/stellar-sky/src/__tests__/skyCode.test.ts`: changing a default changes every saved sky, so it needs a new
+version (`GS2`) instead. `src/presets/__tests__/presetCodes.test.ts` checks every built-in preset survives a code.
+
+**The handoff.** The toolbar's Open in Geocore (`src/ui/components/OpenInGeocore.tsx`, `src/geocore/skyLink.ts`) writes
+the scene's code and opens `https://www.geocore.fun/sky#<code>`; the code rides in the fragment, so it reaches no
+server. A link to this app with `#GS1.…` opens that sky (Geocore's Edit in the Stellar Engine); `?for=geocore` (from
+Geocore's import guide) shows where to finish. The star catalogue (`public/data/`) is fetched by the site from here
+(`Access-Control-Allow-Origin: *` in `public/_headers`).
+
 ## Module Architecture
 
 ### Renderer Modules (`src/renderer/`)

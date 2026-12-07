@@ -27,10 +27,22 @@ export function currentSkyCode(): Promise<string> {
 
 /** The built-in or saved preset this scene is, by name, or null for a sky of the player's own. */
 export function presetNameOf(scene: SceneParams): string | null {
-  const same = (a: SceneParams, b: SceneParams) =>
-    JSON.stringify({ ...a, faceSize: 0 }) === JSON.stringify({ ...b, faceSize: 0 });
+  const target = { ...scene, faceSize: 0 };
+  const same = (preset: SceneParams) => sameValue({ ...preset, faceSize: 0 }, target);
+  return getAllPresets().find((preset) => same(resolvePresetData(preset.data)))?.name ?? null;
+}
+
+/** Deep equality of plain data, whatever order its keys were written in (a decoded scene's differ from a preset's). */
+function sameValue(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const left = a as Record<string, unknown>;
+  const right = b as Record<string, unknown>;
+  const keys = Object.keys(left);
   return (
-    getAllPresets().find((preset) => same(resolvePresetData(preset.data), scene))?.name ?? null
+    keys.length === Object.keys(right).length &&
+    keys.every((key) => sameValue(left[key], right[key]))
   );
 }
 

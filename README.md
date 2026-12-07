@@ -21,7 +21,12 @@ Built for [Geocore](https://geocore.fun) — a 3D modern educational geography g
 
 ## Use it as a Geocore skybox
 
-Pro players on Geocore for Windows can import their own sky from a cross-layout PNG.
+**On geocore.fun (Pro):** design your sky, then press **Open in Geocore** in the toolbar. Geocore opens with the sky
+behind the globe and rebuilds it on your device from its sky code (about 200 characters: the seed and the settings), so
+no file is made and the sky follows your account. On another device, copy the sky code from the same popover and paste it
+in Geocore ▸ Preferences ▸ Effects ▸ Sky.
+
+**As a file (Geocore for Windows, or another program):** Pro players on Geocore for Windows can import their own sky from a cross-layout PNG.
 
 1. Open [skybox.geocore.fun](https://skybox.geocore.fun) and design your sky. The Orbit presets (Orbit Clean, Quiet Orbit, Galactic Core, Orbital Sunrise and the rest from preset 7 on) are tuned as backdrops for the globe.
 2. Press **Export for Geocore** in the Export panel. It sets **Format** to **Cross Layout PNG** and **Resolution** to **1024 × 1024** and exports `skybox_cross_1024.png`, a 4096 × 3072 image, then tells you the file size. (Doing it by hand works the same: those two settings, then **Export Skybox**.) The resolution is per face, and the game accepts square power-of-two faces of 1024 px or less, so 2048 and up are refused.

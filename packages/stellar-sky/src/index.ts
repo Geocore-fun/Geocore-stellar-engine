@@ -14,6 +14,7 @@ export {
   type SkyBuildReason,
 } from './buildSky';
 export { setCatalogBase } from './data/loadCatalog';
+export * from './layers';
 export { applySceneParams, sceneLayers, type SceneLayer } from './renderer/applySceneParams';
 export { SkyboxPipeline } from './renderer/SkyboxPipeline';
 export * from './scene';
