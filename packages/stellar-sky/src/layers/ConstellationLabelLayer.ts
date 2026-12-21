@@ -1,8 +1,8 @@
 /**
  * ConstellationLabelLayer — renders constellation name labels on the sky sphere.
  *
- * Uses a Canvas 2D-generated text atlas texture and renders billboarded
- * quads at each constellation's centroid position (average of star positions).
+ * Uses a Canvas 2D-generated text atlas texture and renders a text quad laid on the sky sphere at each
+ * constellation's centroid (average of star positions), upright on every cube face (constellation-labels.vert.glsl).
  */
 
 import { CONSTELLATIONS } from '../data/constellationData';
@@ -69,7 +69,6 @@ export class ConstellationLabelLayer implements RenderLayer {
   private uColorLoc: WebGLUniformLocation | null = null;
   private uOpacityLoc: WebGLUniformLocation | null = null;
   private uScaleLoc: WebGLUniformLocation | null = null;
-  private uFaceSizeLoc: WebGLUniformLocation | null = null;
 
   private params: ConstellationLabelParams = { ...DEFAULT_PARAMS };
   private gl: WebGL2RenderingContext | null = null;
@@ -98,7 +97,6 @@ export class ConstellationLabelLayer implements RenderLayer {
     this.uColorLoc = gl.getUniformLocation(this.program, 'uColor');
     this.uOpacityLoc = gl.getUniformLocation(this.program, 'uOpacity');
     this.uScaleLoc = gl.getUniformLocation(this.program, 'uScale');
-    this.uFaceSizeLoc = gl.getUniformLocation(this.program, 'uFaceSize');
 
     this.vao = gl.createVertexArray();
     this.vbo = gl.createBuffer();
@@ -296,8 +294,8 @@ export class ConstellationLabelLayer implements RenderLayer {
       // Aspect ratio of this glyph
       const aspect = glyph.pxW / glyph.pxH;
 
-      // Normalized glyph size for screen-space sizing
-      // Base size in clip-space units
+      // Half extent as a fraction of the anchor's distance (about the angular half size in radians):
+      // the same on every face and at every face size (constellation-labels.vert.glsl)
       const glyphW = 0.08 * aspect;
       const glyphH = 0.08;
 
@@ -390,7 +388,6 @@ export class ConstellationLabelLayer implements RenderLayer {
     gl.uniform3f(this.uColorLoc, r, g, b);
     gl.uniform1f(this.uOpacityLoc, this.params.opacity);
     gl.uniform1f(this.uScaleLoc, this.params.scale);
-    gl.uniform1f(this.uFaceSizeLoc, params.faceSize);
 
     // Bind atlas texture
     gl.activeTexture(gl.TEXTURE0);

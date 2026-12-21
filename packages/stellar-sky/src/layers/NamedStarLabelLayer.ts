@@ -1,5 +1,6 @@
 /**
- * NamedStarLabelLayer — renders named star labels as billboarded text quads.
+ * NamedStarLabelLayer — renders named star labels as text quads laid on the sky sphere (upright on every cube face;
+ * constellation-labels.vert.glsl, shared with ConstellationLabelLayer, says how).
  *
  * Loads named-stars.json and resolves positions from the HYG catalog,
  * then renders text labels at each named star's position using a
@@ -70,7 +71,6 @@ export class NamedStarLabelLayer implements RenderLayer {
   private uColorLoc: WebGLUniformLocation | null = null;
   private uOpacityLoc: WebGLUniformLocation | null = null;
   private uScaleLoc: WebGLUniformLocation | null = null;
-  private uFaceSizeLoc: WebGLUniformLocation | null = null;
 
   private params: NamedStarLabelParams = { ...DEFAULT_PARAMS };
   private gl: WebGL2RenderingContext | null = null;
@@ -98,7 +98,6 @@ export class NamedStarLabelLayer implements RenderLayer {
     this.uColorLoc = gl.getUniformLocation(this.program, 'uColor');
     this.uOpacityLoc = gl.getUniformLocation(this.program, 'uOpacity');
     this.uScaleLoc = gl.getUniformLocation(this.program, 'uScale');
-    this.uFaceSizeLoc = gl.getUniformLocation(this.program, 'uFaceSize');
 
     this.vao = gl.createVertexArray();
     this.vbo = gl.createBuffer();
@@ -317,7 +316,6 @@ export class NamedStarLabelLayer implements RenderLayer {
     gl.uniform3f(this.uColorLoc, r, g, b);
     gl.uniform1f(this.uOpacityLoc, this.params.opacity);
     gl.uniform1f(this.uScaleLoc, this.params.scale);
-    gl.uniform1f(this.uFaceSizeLoc, params.faceSize);
 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.atlasTexture);

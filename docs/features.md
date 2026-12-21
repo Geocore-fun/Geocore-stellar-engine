@@ -194,8 +194,9 @@ Presets 7 onward are tuned as backdrops for Geocore's orbit view. Exported as a 
 cross-layout PNG every built-in preset is under Geocore's 16 MiB limit (largest measured:
 Nebula Veil, about 5.3 MiB, on 2026-10-13).
 
-Known quirk: constellation and named-star labels render rotated 180° in the preview, so the
-Constellation Atlas preset ships with names off. Lines are correct at any orientation.
+Constellation and named-star labels read upright on every face since 2026-12-21 (they used to come out
+rotated 180° on the four side faces; F9 § Rendering). The Constellation Atlas preset still ships with
+names off, the setting chosen while that was so.
 
 **Custom Presets:**
 
@@ -278,7 +279,14 @@ Overlay constellation stick figures, labels, and boundaries.
 **Rendering:**
 
 - Lines: `GL_LINES` with per-constellation color override potential
-- Labels: Canvas 2D text rendered to texture atlas, then billboard-rendered at centroid positions
+- Labels: Canvas 2D text rendered to texture atlas, then drawn as quads laid on the sky sphere at centroid
+  positions (named stars: just above the star), text along the local east and its top toward +Y (the north
+  celestial pole), so a viewer inside the cube who faces a label with their head up reads it upright on every
+  face; a label near the zenith or nadir turns with its azimuth. Not screen-aligned billboards: each face's
+  cube camera is rolled (side faces look with up = −Y), which turned face-aligned text upside down. The quads'
+  size is a fraction of the distance, so a label has the same angular size at every face resolution (the old
+  billboard grew with the face size: half as big on a 512 face as on 1024, twice on 2048).
+  `constellation-labels.vert.glsl`, shared by both label layers.
 - Boundaries: `GL_LINES` with stipple pattern (simulated via fragment shader discard)
 
 ---
