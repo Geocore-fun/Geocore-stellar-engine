@@ -83,10 +83,12 @@ export class NamedStarLabelLayer implements RenderLayer {
   private loading = false;
   private lastMagLimit = -999;
 
-  private static readonly ATLAS_SIZE = 2048;
-  private static readonly FONT_SIZE = 14;
-  private static readonly LINE_HEIGHT = 18;
-  private static readonly PADDING = 3;
+  private static readonly ATLAS_WIDTH = 2048;
+  /** Room for every name in a wide fallback font too. */
+  private static readonly ATLAS_HEIGHT = 4096;
+  private static readonly FONT_SIZE = 42;
+  private static readonly LINE_HEIGHT = 54;
+  private static readonly PADDING = 6;
 
   init(renderer: Renderer): void {
     this.gl = renderer.gl;
@@ -150,17 +152,18 @@ export class NamedStarLabelLayer implements RenderLayer {
     const gl = this.gl;
     if (!gl) return;
 
-    const size = NamedStarLabelLayer.ATLAS_SIZE;
+    const width = NamedStarLabelLayer.ATLAS_WIDTH;
+    const height = NamedStarLabelLayer.ATLAS_HEIGHT;
     const fontSize = NamedStarLabelLayer.FONT_SIZE;
     const lineH = NamedStarLabelLayer.LINE_HEIGHT;
     const pad = NamedStarLabelLayer.PADDING;
 
     const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
+    canvas.width = width;
+    canvas.height = height;
     const ctx = canvas.getContext('2d')!;
 
-    ctx.clearRect(0, 0, size, size);
+    ctx.clearRect(0, 0, width, height);
     ctx.font = `${fontSize}px -apple-system, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif`;
     ctx.textBaseline = 'top';
     ctx.fillStyle = '#ffffff';
@@ -177,12 +180,15 @@ export class NamedStarLabelLayer implements RenderLayer {
       const textW = Math.ceil(metrics.width);
       const textH = lineH;
 
-      if (cursorX + textW + pad > size) {
+      if (cursorX + textW + pad > width) {
         cursorX = pad;
         cursorY += textH + pad;
       }
 
-      if (cursorY + textH > size) break;
+      if (cursorY + textH > height) {
+        console.warn(`[NamedStarLabelLayer] Atlas ran out of space at ${star.name}`);
+        break;
+      }
 
       ctx.fillText(star.name, cursorX, cursorY);
 
@@ -190,10 +196,10 @@ export class NamedStarLabelLayer implements RenderLayer {
         name: star.name,
         hip: star.hip,
         mag: star.mag,
-        u: cursorX / size,
-        v: cursorY / size,
-        w: textW / size,
-        h: textH / size,
+        u: cursorX / width,
+        v: cursorY / height,
+        w: textW / width,
+        h: textH / height,
         pxW: textW,
         pxH: textH,
       });
@@ -202,16 +208,18 @@ export class NamedStarLabelLayer implements RenderLayer {
     }
 
     // Upload as single-channel texture
-    const imageData = ctx.getImageData(0, 0, size, size);
-    const alphaData = new Uint8Array(size * size);
-    for (let i = 0; i < size * size; i++) {
+    const imageData = ctx.getImageData(0, 0, width, height);
+    const alphaData = new Uint8Array(width * height);
+    for (let i = 0; i < width * height; i++) {
       alphaData[i] = imageData.data[i * 4];
     }
 
     this.atlasTexture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.atlasTexture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, size, size, 0, gl.RED, gl.UNSIGNED_BYTE, alphaData);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, width, height, 0, gl.RED, gl.UNSIGNED_BYTE, alphaData);
+    // Finer than most faces need, so a small face reads it through its mipmaps and a large one still finds sharp letters.
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);

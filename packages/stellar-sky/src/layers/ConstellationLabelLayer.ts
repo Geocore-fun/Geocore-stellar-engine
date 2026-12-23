@@ -82,10 +82,10 @@ export class ConstellationLabelLayer implements RenderLayer {
   private lastVisibleKey = '';
 
   /** Atlas dimensions */
-  private static readonly ATLAS_SIZE = 1024;
-  private static readonly FONT_SIZE = 18;
-  private static readonly LINE_HEIGHT = 24;
-  private static readonly PADDING = 4;
+  private static readonly ATLAS_SIZE = 2048;
+  private static readonly FONT_SIZE = 54;
+  private static readonly LINE_HEIGHT = 72;
+  private static readonly PADDING = 8;
 
   init(renderer: Renderer): void {
     this.gl = renderer.gl;
@@ -185,7 +185,9 @@ export class ConstellationLabelLayer implements RenderLayer {
     this.atlasTexture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.atlasTexture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, size, size, 0, gl.RED, gl.UNSIGNED_BYTE, alphaData);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    // Finer than most faces need, so a small face reads it through its mipmaps and a large one still finds sharp letters.
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
